@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Timer Counter</title>
+</head>
+<body>
+  <div>
+    <h3 id="timer">0</h3>
+    <button onclick="startStopwatch()">Start Stopwatch</button>
+    <button onclick="startCountdown(10)">Start 10s Countdown</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <script>
+    let timer;
+    let time = 0;
+
+    function startStopwatch() {
+      clearInterval(timer);
+      time = 0;
+      timer = setInterval(() => {
+        time++;
+        document.getElementById("timer").innerText = time;
+      }, 1000);
+    }
+
+    function startCountdown(seconds) {
+      clearInterval(timer);
+      time = seconds;
+      timer = setInterval(() => {
+        if (time <= 0) {
+          clearInterval(timer);
+          document.getElementById("timer").innerText = "Time's up!";
+        } else {
+          document.getElementById("timer").innerText = time;
+          time--;
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      time = 0;
+      document.getElementById("timer").innerText = time;
+    }
+  </script>
+</body>
+</html>
